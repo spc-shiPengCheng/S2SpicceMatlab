@@ -1,0 +1,45 @@
+%%%%%%%%%%%%%%%%%%%
+%%% author: spc
+%%% description: get S parameter by
+%%% poles,residue,proportional,constant.this is by port.
+%%%%%%%%%%%%%%%%%%
+function fittingData = getFittingDataByPort(numPorts,frequency,polesAll,residueAll,proportional,constant)
+%UNTITLED3 此处显示有关此函数的摘要
+%   此处显示详细说明
+
+frequencyNum = length(frequency);
+s = 1j*2*pi*frequency;
+% s = 1e-2*2*pi*frequency + 1j*2*pi*frequency;
+tolImagEqualZero  = 1e-10;
+
+SFit = zeros(numPorts,numPorts,frequencyNum);
+
+    for i = 1:numPorts
+        for j = 1:numPorts
+            poles = polesAll{(i - 1)*numPorts + j}';
+            residue = residueAll{(i - 1)*numPorts + j}';
+            for freq = 1:frequencyNum
+                
+                for polesIndex = 1:size(poles,1)
+                    if abs(imag(poles(polesIndex)))<tolImagEqualZero
+                        SFit(i,j,freq) = SFit(i,j,freq) + residue(polesIndex)/(s(freq) - poles(polesIndex));
+                    else
+                        SFit(i,j,freq) = SFit(i,j,freq) + residue(polesIndex)/(s(freq) - poles(polesIndex)) + conj(residue(polesIndex))/(s(freq) - conj(poles(polesIndex)));
+                    end
+                end
+
+                if ~isempty(constant)
+                    SFit(i,j,freq) = SFit(i,j,freq) + constant((i-1)*numPorts+j);
+                end
+
+                if ~isempty(proportional)
+                    SFit(i,j,freq) = SFit(i,j,freq) + s(freq) * proportional((i-1)*numPorts+j);
+                end
+            end
+        end
+    end
+
+fittingData = SFit;
+
+
+end
