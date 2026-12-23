@@ -1,11 +1,23 @@
-%%%%%%%%%%%%%%%%%%%
-%%% author: spc
-%%% description: passivity enforce model by port.
-%%%%%%%%%%%%%%%%%%
 function [residueRes,constantRes] = passivityEnforceNewByPort(numPorts,frequency, ...
     poles,residue,proportional,constant,isProportional,isConstant,iterations)
 %UNTITLED 此处显示有关此函数的摘要
-%   此处显示详细说明
+%%%%%%%%%%%%%%%%%%%
+%%% author: spc
+%%% description: passivity enforce model by port.
+%%% Input parameters:
+%%%     numPorts            ----    Port num of scattering parameters.
+%%%     frequency           ----    Frequency to be calculated.
+%%%     poles               ----    The poles of matrix.
+%%%     residue             ----    The residue of matrix.
+%%%     proportional        ----    The proportional of matrix.
+%%%     constant            ----    The constant of matrix.
+%%%     isProportional      ----    Whether is proportional.
+%%%     isConstant          ----    Whether is constant .
+%%%     iterations          ----    The iterations of passive enforce.
+%%% Output parameters:
+%%%     residueRes          ----    The residueRes matrix of passive enforce.
+%%%     constantRes         ----    The constantRes matrix of passive enforce.
+%%%%%%%%%%%%%%%%%%
 
 
 tolImagEqualZero = 1e-10;  % 设置容差判断是否小于0

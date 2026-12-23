@@ -2,7 +2,7 @@
 
 %%%%%%%%%%%%%%%%%%%
 %%% author: spc
-%%% description: This is a program.It is main function about matrix 
+%%% description: This is a program.It is main function about matrix
 %%% vector fitting.
 %%%%%%%%%%%%%%%%%%
 
@@ -16,28 +16,28 @@ clc;
 
 
 % % % load S parameter file
-sparameterFileIndex = 12;
+sparameterFileIndex = 1;
 switch sparameterFileIndex
     case 1
         %laplace ok
         %control source ok
         %RLC ok
-        S_obj = sparameters("D:\EDA\data\S-parameter\test\HMC387MS8, IF Return Loss, LO = 400 MHz @ 13 dBm deembedded.s1p"); 
+        S_obj = sparameters("D:\EDA\data\S-parameter\test\HMC387MS8, IF Return Loss, LO = 400 MHz @ 13 dBm deembedded.s1p");
     case 2
         %laplace false
         %control source false
         %RLC false
-        S_obj = sparameters("D:\EDA\data\S-parameter\test\HMC214MS8 IF RL De-embedded.s1p");  
+        S_obj = sparameters("D:\EDA\data\S-parameter\test\HMC214MS8 IF RL De-embedded.s1p");
     case 3
         %laplace false
         %control source false
         %RLC true 50%
-        S_obj = sparameters("D:\EDA\data\S-parameter\test\HMC637BPM5E_SParameters_25C.s2p"); 
+        S_obj = sparameters("D:\EDA\data\S-parameter\test\HMC637BPM5E_SParameters_25C.s2p");
     case 4
         %laplace false
         %control source false
         %RLC false 50%
-        S_obj = sparameters("D:\EDA\data\S-parameter\test\ADPA9002_SParameters.s2p"); 
+        S_obj = sparameters("D:\EDA\data\S-parameter\test\ADPA9002_SParameters.s2p");
     case 5
         %laplace false 50%
         %control source false 50%
@@ -67,12 +67,12 @@ switch sparameterFileIndex
         %laplace false 50%
         %control source true
         %RLC true
-        S_obj = sparameters("D:\EDA\data\S-parameter\test\NFZ18SM121SN10.s2p");  
+        S_obj = sparameters("D:\EDA\data\S-parameter\test\NFZ18SM121SN10.s2p");
     case 11
         %laplace false 50%
         %control source true
         %RLC true
-        S_obj = sparameters("D:\EDA\data\S-parameter\test\LQW18CN4N9D0H.s2p"); 
+        S_obj = sparameters("D:\EDA\data\S-parameter\test\LQW18CN4N9D0H.s2p");
     case 12
         %laplace false 50%
         %control source true
@@ -88,10 +88,10 @@ switch sparameterFileIndex
         %control source true
         %RLC true
         S_obj = sparameters("D:\EDA\data\S-parameter\test\pdn.s7p");
-        % S_obj = sparameters("D:\EDA\data\S-parameter\test\deal101.s7p"); 
+        % S_obj = sparameters("D:\EDA\data\S-parameter\test\deal101.s7p");
         % S_obj = sparameters("D:\EDA\data\S-parameter\test\dealLog101.s7p");
     otherwise
-        
+
 end
 
 
@@ -112,14 +112,14 @@ frequencyNum = length(freq);  % frequency points num
 % f_min = freq(1);              % Hz
 % f_max = freq(end);            % Hz
 % f_new = linspace((f_min), f_max, (101));  % 列向量
-% 
+%
 % % % f_new=  [];
 % % a = unique(sort([f_new, freq(maxComplexPolesReference)'],"descend"));
 % % f_new = squeeze(a);
 % S_paramsT = zeros(numportNum,numportNum,length(f_new))
 % for index1 = 1:numportNum
 %     for index2 = 1:numportNum
-% 
+%
 %         a = S_params(index1,index2,:);
 %         b = freq;
 %          S_paramsT(index1,index2,:) = interp1(b,  squeeze(a), f_new, 'linear');  % 按行插值再转置
@@ -171,7 +171,7 @@ end
 %%% decide whether enforce pole stable
 poleStable = true;
 if max(sigular) > 1.1
-    poleStable = false;  
+    poleStable = false;
 end
 
 
@@ -203,22 +203,22 @@ factor = sum(abs(imag(S_params(:,:,:))),"all")/sum(abs(real(S_params(:,:,:))),"a
 
 %setting vector fitting parameter
 vectorFittingParameter = struct('numPorts', numportNum, ...
-                                'frequency',freq, ...
-                                'sparameter',S_params, ...
-                                'realPolesNum' ,2, ...
-                                'complexPolesnum' ,2, ...
-                                'complexPolesRealCoefficient',factor,...
-                                'isComputeComplexPoles',false,...
-                                'dataPrecision', 1e-2,... 
-                                'isProportional', false, ...
-                                'isConstant', true,...
-                                'isNormalFrequency', true,...
-                                'iterationNum', 10,...
-                                'fittingError',estimateError,...
-                                'isWeight', true,...
-                                'isDirectComputePoles', false,...
-                                'isEnforcePolesStable',poleStable,...
-                                'isRelax',true);
+    'frequency',freq, ...
+    'sparameter',S_params, ...
+    'realPolesNum' ,2, ...
+    'complexPolesnum' ,2, ...
+    'complexPolesRealCoefficient',factor,...
+    'isComputeComplexPoles',false,...
+    'dataPrecision', 1e-2,...
+    'isProportional', false, ...
+    'isConstant', true,...
+    'isNormalFrequency', true,...
+    'iterationNum', 10,...
+    'fittingError',estimateError,...
+    'isWeight', true,...
+    'isDirectComputePoles', false,...
+    'isEnforcePolesStable',poleStable,...
+    'isRelax',true);
 
 
 
@@ -413,16 +413,16 @@ for i = 1:numportNum
         hold on;
 
         plot(freq,reshape(abs(S_paramsFit(i,j,:)),[1,size(S_paramsFit,3)]), '-.r');
-        hold on; 
+        hold on;
 
         if poleStable
             plot(freq,reshape(abs(S_paramsFitPassivivty(i,j,:)),[1,size(S_paramsFitPassivivty,3)]), ':g');
-        hold on; 
+            hold on;
         end
-        
+
         if ~isempty(S_paramsSpiceSim)
             plot(freq,reshape(abs(S_paramsSpiceSim(i,j,:)),[1,size(S_paramsSpiceSim,3)]), '-*w');
-            hold on; 
+            hold on;
         end
         legend('originDataS', 'fittingDataS', 'fittingDataPassivivtyS', 'spiceSim');
 
@@ -434,16 +434,16 @@ for i = 1:numportNum
         hold on;
 
         plot(freq,reshape(real(S_paramsFit(i,j,:)),[1,size(S_paramsFit,3)]), '-.r');
-        hold on; 
+        hold on;
 
         if poleStable
             plot(freq,reshape(real(S_paramsFitPassivivty(i,j,:)),[1,size(S_paramsFitPassivivty,3)]), ':g');
-        hold on; 
+            hold on;
         end
-        
+
         if ~isempty(S_paramsSpiceSim)
             plot(freq,reshape(real(S_paramsSpiceSim(i,j,:)),[1,size(S_paramsSpiceSim,3)]), '-*w');
-            hold on; 
+            hold on;
         end
         legend('originDataS-real', 'fittingDataS-real', 'fittingDataPassivivtyS-real', 'spiceSim-real');
 
@@ -457,16 +457,16 @@ for i = 1:numportNum
         hold on;
 
         plot(freq,reshape(imag(S_paramsFit(i,j,:)),[1,size(S_paramsFit,3)]), '-.r');
-        hold on; 
+        hold on;
 
         if poleStable
             plot(freq,reshape(imag(S_paramsFitPassivivty(i,j,:)),[1,size(S_paramsFitPassivivty,3)]), ':g');
-        hold on; 
+            hold on;
         end
-        
+
         if ~isempty(S_paramsSpiceSim)
             plot(freq,reshape(imag(S_paramsSpiceSim(i,j,:)),[1,size(S_paramsSpiceSim,3)]), '-*w');
-            hold on; 
+            hold on;
         end
         legend('originDataS-imag', 'fittingDataS-imag', 'fittingDataPassivivtyS-imag', 'spiceSim-imag');
     end

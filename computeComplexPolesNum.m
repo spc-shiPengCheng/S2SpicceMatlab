@@ -1,8 +1,18 @@
+function [polesNum,poles] = computeComplexPolesNum(frequency, sparameter, magLimit, proportionalLimit)
 %%%%%%%%%%%%%%%%%%%
 %%% author: spc
 %%% description: Compute complex poles and complex poles num.
+%%% Input parameters: 
+%%%     frequency           ----    The frequency of Scattering parameter.
+%%%     sparameter          ----    Scattering parameter.
+%%%     magLimit            ----    The peak of more than magLimit that is valid.
+%%%     proportionalLimit   ----    The average value of the two lines at
+%%%                                 the peak accounts for the proportion of the current curve's amplitude.
+%%% Output parameters:
+%%%     polesNum            ----    The num of pole.
+%%%     poles               ----    Poles.
 %%%%%%%%%%%%%%%%%%
-function [polesNum,poles] = computeComplexPolesNum(frequency, sparameter, magLimit, proportionalLimit)
+
 if nargin < 4
     proportionalLimit = 1e-2;
 end
@@ -10,6 +20,7 @@ end
 if nargin < 3
     magLimit = 1e-2;
 end
+
 poles = [];
 polesIdnex = [];
 
@@ -40,7 +51,12 @@ for i = 1:numPorts
     end
 end
 
+
+%%%%%%%Choose one of these two methods.
+
 % polesNum = length(poles);
+% poles = sort(poles,'ascend');
+
 polesNum = length(unique(polesIdnex));
 poles = unique(polesIdnex);
 poles = sort(poles,'ascend');

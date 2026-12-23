@@ -1,10 +1,14 @@
+function passiveSparameter = passivityEnforceData(sparameter,threshold)
+%UNTITLED2 此处显示有关此函数的摘要
 %%%%%%%%%%%%%%%%%%%
 %%% author: spc
 %%% description: passivity enforce S parameter data.
+%%% Input parameters:
+%%%     sparameter            ----    Scattering parameters.
+%%%     threshold             ----    The threshold of estimate singular.
+%%% Output parameters:
+%%%     passiveSparameter     ----    The scattering parameter matrix is passive.
 %%%%%%%%%%%%%%%%%%
-function passiveSparameter = passivityEnforceData(sparameter,threshold)
-%UNTITLED 此处显示有关此函数的摘要
-%   此处显示详细说明
 
 if nargin  < 2
     threshold = 1e-6;

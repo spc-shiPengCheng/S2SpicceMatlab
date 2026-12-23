@@ -1,10 +1,14 @@
+function isPassive = isPassivityData(sparameterData,threshold)
+%UNTITLED2 此处显示有关此函数的摘要
 %%%%%%%%%%%%%%%%%%%
 %%% author: spc
 %%% description: estimate S parameter data is passive.
+%%% Input parameters:
+%%%     sparameterData            ----    Scattering parameters.
+%%%     threshold                 ----    The threshold of estimate singular.
+%%% Output parameters:
+%%%     isPassive                 ----    The scattering parameter matrix whether passive.
 %%%%%%%%%%%%%%%%%%
-function isPassive = isPassivityData(frequency,sparameterData,threshold)
-%UNTITLED2 此处显示有关此函数的摘要
-%   此处显示详细说明
 
 if nargin  < 3
     threshold = 1e-6;

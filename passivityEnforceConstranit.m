@@ -1,13 +1,12 @@
-%%%%%%%%%%%%%%%%%%%
-%%% author: spc
-%%% description: passivity enforce with constraint.
-%%% vector fitting.
-%%%%%%%%%%%%%%%%%%
 function [residueRes,constantRes] = passivityEnforceConstranit(numPorts,frequency, ...
     poles,residue,proportional,constant,isProportional,isConstant,iterations)
 %UNTITLED 此处显示有关此函数的摘要
-%   此处显示详细说明
-
+%%%%%%%%%%%%%%%%%%%
+%%% this method is not true.
+%%% author: spc
+%%% description: passivity enforce with constraint vector fitting.
+%%%
+%%%%%%%%%%%%%%%%%%
 
 tolImagEqualZero = 1e-10;  % 设置容差判断是否小于0
 frequencyNum = length(frequency);
@@ -163,7 +162,7 @@ while iterations >= 0
     residue = residue - residueNew;
 
 
-    
+
     if isProportional
         proportional = proportional - x(proportionalIndexInA,:);
     end
@@ -172,12 +171,12 @@ while iterations >= 0
         constant = constant - x(constantIndexInA,:);
     end
 
-    
+
 
     sParameterFit = getFittingData(numPorts,frequency,poles,residue,proportional,constant);
 
 
-    
+
 
     iterations = iterations - 1;
     currentIterationNum = currentIterationNum + 1;
@@ -252,9 +251,9 @@ end
 
 % --- 辅助函数：非线性约束定义 ---
 function [c, ceq] = eigConstraint(x, A, C, X_size)
-    X = reshape(x, X_size);
-    M = A * (X + C);
-    eigenvalues = eig(M);
-    c = abs(eigenvalues) - 1; % 谱半径约束：max(abs(eig)) <= 1
-    ceq = [];                 % 无等式约束
+X = reshape(x, X_size);
+M = A * (X + C);
+eigenvalues = eig(M);
+c = abs(eigenvalues) - 1; % 谱半径约束：max(abs(eig)) <= 1
+ceq = [];                 % 无等式约束
 end

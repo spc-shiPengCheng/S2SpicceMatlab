@@ -1,10 +1,14 @@
+function rmse = getVectorFittingError(originData,fittingData)
+%UNTITLED2 此处显示有关此函数的摘要
 %%%%%%%%%%%%%%%%%%%
 %%% author: spc
 %%% description: get vector fitting error.
+%%% Input parameters:
+%%%     originData            ----    Scattering parameters of origin.
+%%%     fittingData           ----    Scattering parameters of fitting.
+%%% Output parameters:
+%%%     rmse                  ----    Root-mean-square error.
 %%%%%%%%%%%%%%%%%%
-function rmse = getVectorFittingError(originData,fittingData)
-%UNTITLED2 此处显示有关此函数的摘要
-%   此处显示详细说明
 
 portNum = size(originData, 1);
 frequencyNum = size(originData,3);
