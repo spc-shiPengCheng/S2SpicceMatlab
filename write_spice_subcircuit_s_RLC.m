@@ -1,13 +1,20 @@
 function write_spice_subcircuit_s_RLC(nports,z0,poles,residues,proportional_coeff, constant_coeff, ...
     file,fitted_model_name)
-% Creates an equivalent N-port SPICE subcircuit based on its vector fitted S parameter responses.
-%
-% Parameters
-% ----------
-% file : str
-%     Path and filename including file extension (usually .sp) for the SPICE subcircuit file.
-% fitted_model_name: str, optional
-%     Name of the resulting model, default "s_equivalent"
+%%%%%%%%%%%%%%%%%%%
+%%% author: spc
+%%% description: Creates an equivalent N-port SPICE subcircuit based on its vector fitted S parameter responses.
+%%%                 this model is controlled source and model is RLC.
+%%% Parameters:
+%%% Input parameters:
+%%%     nports              ----    Port num of model.
+%%%     z0                  ----    Reference impedance of model.
+%%%     poles               ----    The poles of model.
+%%%     residues            ----    The residue of model.
+%%%     proportional_coeff  ----    The proportional of model.
+%%%     constant_coeff      ----    The constant of model.
+%%%     file                ----    The spice file path and filename.
+%%%     fitted_model_name   ----     Name of the resulting model, default "s_equivalent".
+%%%%%%%%%%%%%%%%%%
 
 if nargin < 3
     fitted_model_name = "s_equivalent";

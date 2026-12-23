@@ -1,6 +1,16 @@
 function [poles,residue,proportional,constant, vfError] = vectorFittingBaseScaleAImproveRelaxNormFrequencyWeight(vectorFittingParameter)
-%UNTITLED 此处显示有关此函数的摘要
-%   此处显示详细说明
+%%%%%%%%%%%%%%%%%%%
+%%% author: spc
+%%% description: Vector Fitting function.
+%%% Input parameters:
+%%%     vectorFittingParameter  ----    The fitting parameter struct.
+%%% Output parameters:
+%%%     poles                   ----    The pole of fitting.
+%%%     residue                 ----   The residue of fitting.
+%%%     proportional            ----    The proportional of fitting.
+%%%     constant                ----    The constant of fitting.
+%%%     vfError                 ----    The error of fitting.
+%%%%%%%%%%%%%%%%%%
 
 %set vectorfitting parameter.
 numPorts = vectorFittingParameter.numPorts;
@@ -49,11 +59,11 @@ end
 
 %generate init poles.
 if fmin == 0
-realPoles = -2*pi*linspace(1,fmax,realPolesNum);
-belta = 2*pi*linspace(1,fmax,complexPolesnum);
+    realPoles = -2*pi*linspace(1,fmax,realPolesNum);
+    belta = 2*pi*linspace(1,fmax,complexPolesnum);
 else
-realPoles = -2*pi*linspace(fmin,fmax,realPolesNum);
-belta = 2*pi*linspace(fmin,fmax,complexPolesnum);
+    realPoles = -2*pi*linspace(fmin,fmax,realPolesNum);
+    belta = 2*pi*linspace(fmin,fmax,complexPolesnum);
 end
 
 % [maxComplexPolesNum,maxComplexPolesReference] = computeComplexPolesNum(frequency,sparameter, 1e-2);
@@ -159,54 +169,54 @@ while iterationNum
 
     % A_ri = np.hstack((A.real, A.imag))
 
-        % # calculation of matrix sizes after QR decomposition:
-        % # stacked coefficient matrix (A.real, A.imag) has shape (L, M, N)
-        % # with
-        % # L = n_responses = n_ports ** 2
-        % # M = 2 * n_freqs (because of hstack with 2x n_freqs)
-        % # N = n_cols_unused + n_cols_used
-        % # then
-        % # R has shape (L, K, N) with K = min(M, N)
-        dim_m = 2 * frequencyNum;
-        dim_n = AColNum + ADeltaColNum;
-        dim_k = min(dim_m, dim_n);
+    % # calculation of matrix sizes after QR decomposition:
+    % # stacked coefficient matrix (A.real, A.imag) has shape (L, M, N)
+    % # with
+    % # L = n_responses = n_ports ** 2
+    % # M = 2 * n_freqs (because of hstack with 2x n_freqs)
+    % # N = n_cols_unused + n_cols_used
+    % # then
+    % # R has shape (L, K, N) with K = min(M, N)
+    dim_m = 2 * frequencyNum;
+    dim_n = AColNum + ADeltaColNum;
+    dim_k = min(dim_m, dim_n);
 
-        % # QR decomposition
-        % # R = np.linalg.qr(A_ri, 'r')
+    % # QR decomposition
+    % # R = np.linalg.qr(A_ri, 'r')
 
-        % # direct QR of stacked matrices for linalg.qr() only works with numpy>=1.22.0
-        % # workaround for old numpy:
-        R = zeros(numPorts*numPorts, dim_k, dim_n);
+    % # direct QR of stacked matrices for linalg.qr() only works with numpy>=1.22.0
+    % # workaround for old numpy:
+    R = zeros(numPorts*numPorts, dim_k, dim_n);
 
 
-        % ATemp = [real(A);imag(A)];
-        ATemp = cat(2, real(A), imag(A));   % 沿第2维（列）拼接
-            for index = 1:numPorts*numPorts
-                [Q,r1] = qr(squeeze(ATemp(index,:,:)),0);
-                R(index,:,:) = r1;
-            end
+    % ATemp = [real(A);imag(A)];
+    ATemp = cat(2, real(A), imag(A));   % 沿第2维（列）拼接
+    for index = 1:numPorts*numPorts
+        [Q,r1] = qr(squeeze(ATemp(index,:,:)),0);
+        R(index,:,:) = r1;
+    end
 
-        % # only R22 is required to solve for c_res and d_res
-        % # R12 and R22 can have a different number of rows, depending on K
-        if (dim_k == dim_m)
-            % # K = M
-            n_rows_r12 = frequencyNum;
-            n_rows_r22 = frequencyNum;
-        else
-            % # K = N
-            n_rows_r12 = AColNum;
-            n_rows_r22 = ADeltaColNum;
-        end
-        R22 = R(:, n_rows_r12+1:end, AColNum+1:end);
+    % # only R22 is required to solve for c_res and d_res
+    % # R12 and R22 can have a different number of rows, depending on K
+    if (dim_k == dim_m)
+        % # K = M
+        n_rows_r12 = frequencyNum;
+        n_rows_r22 = frequencyNum;
+    else
+        % # K = N
+        n_rows_r12 = AColNum;
+        n_rows_r22 = ADeltaColNum;
+    end
+    R22 = R(:, n_rows_r12+1:end, AColNum+1:end);
 
-        % # weighting
-        % R22 = weights_responses[:, None, None] * R22
+    % # weighting
+    % R22 = weights_responses[:, None, None] * R22
 
-        % # assemble compressed coefficient matrix A_fast by row-stacking individual upper triangular matrices R22
-        dim0 = numPorts*numPorts * n_rows_r22 + 1;
+    % # assemble compressed coefficient matrix A_fast by row-stacking individual upper triangular matrices R22
+    dim0 = numPorts*numPorts * n_rows_r22 + 1;
 
-        A_fast = zeros(dim0, ADeltaColNum);
-        A_fast(1:end-1, :) = reshape(R22,[dim0 - 1, ADeltaColNum]);
+    A_fast = zeros(dim0, ADeltaColNum);
+    A_fast(1:end-1, :) = reshape(R22,[dim0 - 1, ADeltaColNum]);
 
 
 
@@ -215,21 +225,21 @@ while iterationNum
 
     % ACombine = reshape(A,size(A,1) * size(A,2),size(A,3));
     % ARealImag = [real(ACombine);imag(ACombine)];
-    
-  ARealImag = A_fast;
 
-    % 
+    ARealImag = A_fast;
+
+    %
     % ARealImagRelax = [ARealImag;zeros(1,size(ARealImag,2))];
     % ARealImagRelax(end,AColNum+realPolesIndexInA) = real(sum(realPolesCoefficient,1));
     % ARealImagRelax(end,AColNum+complexPolesRealIndexInA) = real(sum(complexPolesCoefficientReal,1));
     % ARealImagRelax(end,AColNum+complexPolesImagIndexInA) = real(sum(complexPolesCoefficientImag,1));
     % ARealImagRelax(end,end) = 1;
-    % 
-    % 
+    %
+    %
     % bRelax = zeros(size(ARealImagRelax,1),1);
     % weightRelax = norm(weight.*sparameterAllPort)/frequencyNum;
     % bRelax(end) = weightRelax*frequencyNum *numPorts*numPorts;
-    % 
+    %
     % ARealImagRelax(end,:) = weightRelax*ARealImagRelax(end,:);
 
 
@@ -377,7 +387,7 @@ while iterationNum
                     || abs(imag(poles(index))) < 2*pi*frequency(1)/frequencyAverage*0.01...
                     ||abs(real(poles(index))) < 2*pi*frequency(1)/frequencyAverage*vectorFittingParameter.complexPolesRealCoefficient*0.01...
                     % || abs(abs(imag(poles(index))) - abs(imag(poles(index-1)))) < 2*pi*2e7/frequencyAverage
-                
+
             else
                 indexSave = [indexSave,index];
             end
@@ -513,7 +523,7 @@ while iterationNum
 
     rmse = getVectorFittingError(sparameter,sparameterFit);
 
-    
+
 
 
     disp(['the poles of iteration is ',num2str(poles)]);
